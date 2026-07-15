@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockingbird 🐦 | Offline-First Mock API Payload Generator</title>
+  <meta name="description" content="Generate high-quality, structured mock JSON payloads instantly and entirely offline. Custom schema builder supporting Name, Email, Address, Sentences, Timestamps, and more.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo-icon">🐦</span>
+        <h1 class="app-title">Mockingbird</h1>
+      </div>
+      <div class="status-badge" id="appStatus">
+        Offline-Ready
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      <!-- Left Column: Schema Builder -->
+      <section class="glass-card" aria-labelledby="schema-builder-title">
+        <div class="card-header">
+          <h2 class="card-title" id="schema-builder-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            Schema Builder
+          </h2>
+          <div class="button-row">
+            <button class="btn btn-secondary" id="resetBtn" title="Reset to default schema">Reset</button>
+            <button class="btn btn-primary" id="addFieldBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              Add Field
+            </button>
+          </div>
+        </div>
+
+        <div class="schema-fields" id="schemaFieldsContainer">
+          <!-- Dynamic schema fields will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Right Column: JSON Preview & Exports -->
+      <section class="glass-card sticky-card" aria-labelledby="preview-title">
+        <div class="card-header">
+          <h2 class="card-title" id="preview-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            </svg>
+            Generated Payload
+          </h2>
+          <div class="metrics-group">
+            <div class="metric">Size: <span id="sizeVal">0 Bytes</span></div>
+          </div>
+        </div>
+
+        <!-- Control Bar for configuration -->
+        <div class="control-bar">
+          <div class="slider-group">
+            <label for="lengthSlider">Rows</label>
+            <input type="range" id="lengthSlider" min="10" max="100" value="25" />
+            <span class="length-badge" id="lengthVal">25</span>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn-secondary" id="regenerateBtn" title="Generate fresh mock dataset">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Refresh
+            </button>
+            <button class="btn btn-secondary" id="copyBtn" title="Copy JSON payload to clipboard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button class="btn btn-primary" id="downloadBtn" title="Download payload as a JSON file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Export JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Large payload size warning banner -->
+        <div class="warning-banner" id="sizeWarning" style="display: none;">
+          <span>⚠️ <strong>Note:</strong> Generating large payloads may temporarily slow down page rendering.</span>
+        </div>
+
+        <!-- Code Block Review Editor -->
+        <div class="code-container">
+          <pre><code id="payloadCode" aria-live="polite">Loading...</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Mockingbird is 100% offline-first. All generation runs in your browser. No data ever leaves your device.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
