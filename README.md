@@ -43,3 +43,9 @@ An offline-first visual mock API payload generator built using HTML, CSS, JavaSc
 - [index.html](file:///C:/Projects/mockingbird/index.html) — Main application page and visual schema builder.
 - [styles.css](file:///C:/Projects/mockingbird/styles.css) — Custom glass card layouts, dark-mode gradients, and code highlighting.
 - [app.js](file:///C:/Projects/mockingbird/app.js) — Local fake data engine, state management, and schema-to-payload compiler.
+
+
+---
+
+## 🌟 Credits
+Supporting offline mock schema generators, optimized using standards from [The Digit HQ resources](https://thedigithq.com).
